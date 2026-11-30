@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="MCM PDF Document Review and Workflow Automation - an enterprise document management workflow case study.">
+
+    <title>MCM PDF Workflow Automation | Case Study</title>
+
+    <style>
+        :root {
+            --bg: #0b1120;
+            --surface: #111c31;
+            --surface-light: #1b2b45;
+            --text: #e5edf8;
+            --muted: #a5b4ca;
+            --accent: #38bdf8;
+            --border: #2b405d;
+            --green: #34d399;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        header {
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            font-size: 14px;
+        }
+
+        .hero {
+            padding: 75px 0 55px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(34px, 5vw, 50px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            max-width: 900px;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 850px;
+            margin-bottom: 28px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 7px 13px;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        section {
+            padding: 38px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        ul {
+            color: var(--muted);
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 9px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 23px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .architecture {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 22px;
+        }
+
+        .flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .flow-box {
+            width: min(100%, 680px);
+            padding: 16px;
+            text-align: center;
+            background: var(--surface-light);
+            border: 1px solid #36516f;
+            border-radius: 9px;
+        }
+
+        .flow-box strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .flow-box span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .arrow {
+            color: var(--accent);
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            width: min(100%, 680px);
+        }
+
+        .highlight {
+            background: var(--surface);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            padding: 17px 20px;
+            margin-top: 20px;
+        }
+
+        .highlight p {
+            margin: 0;
+        }
+
+        .status-list {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .status-item {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .status-item strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .status-item span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .disclaimer {
+            font-size: 13px;
+            color: #8495ad;
+            margin-top: 16px;
+        }
+
+        .cta {
+            text-align: center;
+            padding: 42px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin: 35px 0 55px;
+        }
+
+        .button {
+            display: inline-flex;
+            margin-top: 15px;
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            color: #8495ad;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .grid,
+            .split {
+                grid-template-columns: 1fr;
+            }
+
+            .status-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero {
+                padding-top: 50px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <a class="back-link" href="../index.html#projects">
+            ← Back to Portfolio
+        </a>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+
+        <!-- HERO -->
+        <div class="hero">
+            <div class="eyebrow">Enterprise Application · Document Automation</div>
+
+            <h1>PDF Document Review & Workflow Automation</h1>
+
+            <p class="hero-description">
+                An enterprise PDF document management and review workflow
+                designed to provide centralized document visibility,
+                controlled approval operations, suppression handling,
+                and workflow notifications.
+            </p>
+
+            <div class="tags">
+                <span class="tag">MCM Project</span>
+                <span class="tag">ASP.NET Core</span>
+                <span class="tag">C#</span>
+                <span class="tag">SQL Server</span>
+                <span class="tag">Entity Framework Core</span>
+                <span class="tag">PDF Processing</span>
+                <span class="tag">REST APIs</span>
+            </div>
+        </div>
+
+        <!-- OVERVIEW -->
+        <section>
+            <h2>Project Overview</h2>
+
+            <p>
+                The PDF Workflow Automation initiative focuses on
+                streamlining how PDF documents are reviewed and managed
+                through an application-based workflow.
+            </p>
+
+            <p>
+                The solution provides a centralized dashboard where users
+                can view available PDF documents, check their processing
+                status, preview documents, and perform actions such as
+                approval, rejection, and suppression.
+            </p>
+
+            <p>
+                The workflow also considers bulk operations, action
+                confirmation, rejection reasons, historical tracking,
+                and email notifications to support controlled document
+                processing.
+            </p>
+
+            <div class="highlight">
+                <p>
+                    <strong>Business objective:</strong>
+                    Improve visibility and control over PDF document
+                    processing while reducing manual coordination
+                    around document review operations.
+                </p>
+            </div>
+        </section>
+
+        <!-- CHALLENGE -->
+        <section>
+            <h2>Business Challenge</h2>
+
+            <p>
+                Document review workflows need more than simply storing
+                PDF files. Users need visibility into document status
+                and a controlled way to take action on individual
+                documents or multiple documents together.
+            </p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Document Visibility</h3>
+                    <p>
+                        Provide a centralized view of available PDFs
+                        with document names, creation dates, and
+                        current statuses.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Controlled Operations</h3>
+                    <p>
+                        Support approval, rejection, and suppression
+                        operations with appropriate validation and
+                        confirmation.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Bulk Processing</h3>
+                    <p>
+                        Allow users to select multiple documents and
+                        perform workflow actions without processing
+                        every record individually.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Traceability</h3>
+                    <p>
+                        Maintain action history and rejection reasons
+                        to improve accountability and troubleshooting.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKFLOW -->
+        <section>
+            <h2>Document Workflow</h2>
+
+            <p>
+                The workflow is centered around a database-backed
+                document list and controlled user actions.
+            </p>
+
+            <div class="architecture">
+                <div class="flow">
+
+                    <div class="flow-box">
+                        <strong>PDF Documents</strong>
+                        <span>PDF files stored at a configured location</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>Document Management API</strong>
+                        <span>Retrieve document details and current status</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>PDF Management Dashboard</strong>
+                        <span>Document list, status, preview and selection</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="split">
+                        <div class="flow-box">
+                            <strong>Individual Actions</strong>
+                            <span>Approve, reject or suppress one document</span>
+                        </div>
+
+                        <div class="flow-box">
+                            <strong>Bulk Actions</strong>
+                            <span>Select multiple documents and confirm an operation</span>
+                        </div>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>Workflow Processing</strong>
+                        <span>Validate action, update status and record history</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="split">
+                        <div class="flow-box">
+                            <strong>Database</strong>
+                            <span>Document status and action history</span>
+                        </div>
+
+                        <div class="flow-box">
+                            <strong>Email Notifications</strong>
+                            <span>Notify relevant users about workflow operations</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <p class="disclaimer">
+                Conceptual workflow representation. The diagram describes
+                the intended application flow, not a verified production
+                deployment topology.
+            </p>
+        </section>
+
+        <!-- FUNCTIONALITY -->
+        <section>
+            <h2>Key Functional Capabilities</h2>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>PDF Document Dashboard</h3>
+                    <p>
+                        Display document records with PDF name,
+                        creation date, and current workflow status.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>PDF Preview</h3>
+                    <p>
+                        Allow users to open and review the PDF
+                        document before making a workflow decision.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Approval Workflow</h3>
+                    <p>
+                        Allow users to approve individual documents
+                        or selected groups of documents.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Rejection Workflow</h3>
+                    <p>
+                        Support rejection operations with a reason
+                        captured for the document's history.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Suppression Workflow</h3>
+                    <p>
+                        Support suppression of documents through
+                        controlled application operations.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Bulk Operations</h3>
+                    <p>
+                        Support checkbox-based selection, confirmation,
+                        and processing of multiple document records.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Action History</h3>
+                    <p>
+                        Maintain document-level history of workflow
+                        operations for traceability.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Email Notifications</h3>
+                    <p>
+                        Generate email notifications for relevant
+                        document workflow operations.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATUS -->
+        <section>
+            <h2>Document Status Management</h2>
+
+            <p>
+                The workflow uses explicit document statuses to
+                represent the outcome of review operations.
+            </p>
+
+            <div class="status-list">
+                <div class="status-item">
+                    <strong>Pending</strong>
+                    <span>Awaiting review</span>
+                </div>
+
+                <div class="status-item">
+                    <strong>Approved</strong>
+                    <span>Approval completed</span>
+                </div>
+
+                <div class="status-item">
+                    <strong>Rejected</strong>
+                    <span>Rejection recorded</span>
+                </div>
+
+                <div class="status-item">
+                    <strong>Suppressed</strong>
+                    <span>Suppression confirmed</span>
+                </div>
+            </div>
+
+            <p class="disclaimer">
+                These are the workflow statuses defined for the
+                document management process.
+            </p>
+        </section>
+
+        <!-- TECHNICAL DESIGN -->
+        <section>
+            <h2>Technical Design Considerations</h2>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Database-Driven Workflow</h3>
+                    <p>
+                        Store document metadata and workflow status
+                        separately from the PDF file itself.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Action Validation</h3>
+                    <p>
+                        Validate document selections and workflow
+                        operations before changing document status.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Bulk Operation Reliability</h3>
+                    <p>
+                        Handle partial success and report individual
+                        record outcomes rather than assuming every
+                        selected document succeeds.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Auditability</h3>
+                    <p>
+                        Capture action history and rejection details
+                        to support investigation of workflow changes.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTEGRATION -->
+        <section>
+            <h2>External System Integration</h2>
+
+            <h3>Scaller Integration</h3>
+
+            <p>
+                The planned suppression integration will connect the
+                document workflow with Scaller. Once the required
+                Scaller API is available, the application can use the
+                PDF document record ID when requesting suppression.
+            </p>
+
+            <div class="highlight">
+                <p>
+                    <strong>Integration consideration:</strong>
+                    The application should update the document's
+                    suppression status only after receiving successful
+                    confirmation from the external system.
+                </p>
+            </div>
+
+            <p class="disclaimer">
+                Scaller integration is a planned extension and is not
+                represented here as a completed integration.
+            </p>
+        </section>
+
+        <!-- MY CONTRIBUTION -->
+        <section>
+            <h2>Engineering Focus</h2>
+
+            <ul>
+                <li>
+                    Analyzed document review and workflow requirements.
+                </li>
+                <li>
+                    Worked on the PDF document management workflow
+                    and database-backed document listing.
+                </li>
+                <li>
+                    Designed the approval, rejection, and suppression
+                    operation requirements.
+                </li>
+                <li>
+                    Considered individual and bulk operation handling,
+                    including confirmation and partial-success scenarios.
+                </li>
+                <li>
+                    Defined the need for rejection reasons and
+                    document-level action history.
+                </li>
+                <li>
+                    Considered email notification handling and
+                    future external-system integration.
+                </li>
+            </ul>
+        </section>
+
+        <!-- TECHNOLOGY -->
+        <section>
+            <h2>Technology Stack</h2>
+
+            <div class="tags">
+                <span class="tag">C#</span>
+                <span class="tag">ASP.NET Core</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">Entity Framework Core</span>
+                <span class="tag">SQL Server</span>
+                <span class="tag">PDF Document Processing</span>
+                <span class="tag">Email Notifications</span>
+            </div>
+        </section>
+
+        <!-- LEARNINGS -->
+        <section>
+            <h2>Key Engineering Takeaways</h2>
+
+            <p>
+                This project highlights important enterprise software
+                engineering considerations around document lifecycle
+                management and workflow automation.
+            </p>
+
+            <ul>
+                <li>Designing database-driven document workflows.</li>
+                <li>Implementing controlled state transitions.</li>
+                <li>Handling bulk operations and partial failures.</li>
+                <li>Maintaining document-level action history.</li>
+                <li>Designing integrations with external systems.</li>
+                <li>Building maintainable API-driven application workflows.</li>
+            </ul>
+        </section>
+
+        <!-- CTA -->
+        <div class="cta">
+            <h2>Building enterprise workflow solutions</h2>
+
+            <p>
+                Interested in scalable .NET applications,
+                document automation, and enterprise system integration?
+            </p>
+
+            <a class="button" href="../index.html#contact">
+                Get in Touch
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    © 2026 Sachin Dhiman · PDF Workflow Automation Case Study
+</footer>
+
+</body>
+</html>
