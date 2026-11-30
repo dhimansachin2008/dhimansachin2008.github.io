@@ -4,537 +4,1055 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Sachin Dhiman - .NET Technical Lead, Azure Cloud and AI Solutions Engineer with 13+ years of experience.">
-<title>Sachin Dhiman | Technical Lead & Solution Architect</title>
+
+<meta name="description" content="Sachin Dhiman - Technical Lead and aspiring Solution Architect with 13+ years of experience in .NET, enterprise applications, Azure Cloud and AI engineering.">
+
+<meta name="keywords" content=".NET Technical Lead, Solution Architect, ASP.NET Core, Azure, AI Agents, OpenAI, RAG, C#, Enterprise Architecture">
+
+<meta name="author" content="Sachin Dhiman">
+
+<title>Sachin Dhiman | Technical Lead | Solution Architect</title>
 
 <style>
 :root {
-  --bg: #0b1120;
-  --surface: #111c30;
-  --text: #edf3ff;
-  --muted: #a6b4ca;
-  --blue: #60a5fa;
-  --cyan: #22d3ee;
-  --border: #26364e;
+    --bg: #0b1120;
+    --surface: #111c30;
+    --surface-light: #17263d;
+    --text: #edf3ff;
+    --muted: #a6b4ca;
+    --blue: #60a5fa;
+    --cyan: #22d3ee;
+    --border: #26364e;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  line-height: 1.7;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
 }
 
-a { color: inherit; text-decoration: none; }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
 .container {
-  width: min(1100px, 90%);
-  margin: auto;
+    width: min(1100px, 90%);
+    margin: auto;
 }
 
+/* NAVIGATION */
+
 nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(11,17,32,.95);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,17,32,.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
 }
 
 .nav-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 72px;
 }
 
 .logo {
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--blue);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--blue);
 }
 
 .nav-links {
-  display: flex;
-  gap: 25px;
-  list-style: none;
-  font-size: 14px;
-  color: var(--muted);
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    font-size: 14px;
+    color: var(--muted);
 }
 
-.nav-links a:hover { color: var(--cyan); }
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+/* HERO */
 
 .hero {
-  padding: 110px 0 100px;
-  background:
-    radial-gradient(ellipse at 80% 20%, #15335b 0%, transparent 48%),
-    var(--bg);
+    padding: 110px 0 90px;
+    background:
+        radial-gradient(ellipse at 80% 20%, #15335b 0%, transparent 48%),
+        var(--bg);
 }
 
 .tag {
-  display: inline-block;
-  color: var(--cyan);
-  border: 1px solid #24536c;
-  background: #102638;
-  border-radius: 30px;
-  padding: 7px 16px;
-  font-size: 13px;
-  margin-bottom: 25px;
+    display: inline-block;
+    color: var(--cyan);
+    border: 1px solid #24536c;
+    background: #102638;
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 13px;
+    margin-bottom: 25px;
 }
 
 .hero h1 {
-  font-size: clamp(38px, 7vw, 66px);
-  line-height: 1.15;
-  max-width: 850px;
-  margin-bottom: 22px;
+    font-size: clamp(38px, 7vw, 66px);
+    line-height: 1.15;
+    max-width: 950px;
+    margin-bottom: 22px;
 }
 
 .gradient {
-  background: linear-gradient(90deg, var(--blue), var(--cyan));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .hero p {
-  color: var(--muted);
-  font-size: 18px;
-  max-width: 720px;
-  margin-bottom: 30px;
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 760px;
+    margin-bottom: 30px;
 }
 
-.buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+.buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
 
 .btn {
-  display: inline-block;
-  padding: 12px 23px;
-  border-radius: 8px;
-  font-weight: 600;
-  border: 1px solid var(--blue);
-  background: var(--blue);
-  color: #07111f;
+    display: inline-block;
+    padding: 12px 23px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: 1px solid var(--blue);
+    background: var(--blue);
+    color: #07111f;
+    transition: .2s;
 }
 
 .btn.secondary {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--border);
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
 }
 
-.btn:hover { opacity: .85; }
+.btn:hover {
+    opacity: .82;
+    transform: translateY(-2px);
+}
 
-section { padding: 75px 0; }
+/* SECTIONS */
+
+section {
+    padding: 80px 0;
+}
 
 .section-title {
-  font-size: 32px;
-  margin-bottom: 12px;
+    font-size: 32px;
+    margin-bottom: 12px;
 }
 
 .section-subtitle {
-  color: var(--muted);
-  margin-bottom: 35px;
+    color: var(--muted);
+    margin-bottom: 35px;
+    max-width: 750px;
 }
 
-.about-grid, .project-grid, .skill-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
+/* CARDS */
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 26px;
+    transition: .2s;
 }
 
-.card h3 { margin-bottom: 12px; color: var(--blue); }
+.card:hover {
+    border-color: #3b6594;
+    transform: translateY(-3px);
+}
 
-.card p, .card li { color: var(--muted); }
+.card h3 {
+    margin-bottom: 12px;
+    color: var(--blue);
+}
 
-.card ul { padding-left: 20px; }
+.card p,
+.card li {
+    color: var(--muted);
+}
+
+.card ul {
+    padding-left: 20px;
+}
+
+/* STATS */
 
 .stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 28px;
 }
 
 .stat {
-  background: var(--surface);
-  padding: 22px;
-  text-align: center;
-  border-radius: 12px;
-  border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 22px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid var(--border);
 }
 
 .stat strong {
-  display: block;
-  font-size: 30px;
-  color: var(--cyan);
+    display: block;
+    font-size: 30px;
+    color: var(--cyan);
 }
 
-.skill-grid { grid-template-columns: repeat(3, 1fr); }
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* EXPERIENCE */
+
+.experience-card {
+    margin-bottom: 24px;
+}
+
+.experience-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.experience-header h3 {
+    font-size: 23px;
+    margin-bottom: 3px;
+}
+
+.company-name {
+    color: var(--text) !important;
+    font-weight: 600;
+}
+
+.experience-description {
+    margin: 18px 0;
+}
+
+.experience-card h4 {
+    margin: 22px 0 12px;
+    color: var(--text);
+}
+
+.experience-card li {
+    margin-bottom: 10px;
+}
+
+/* SKILLS */
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
 
 .skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
 }
 
 .skill {
-  padding: 6px 11px;
-  border-radius: 6px;
-  background: #1c2d46;
-  color: #c6dcff;
-  font-size: 13px;
+    padding: 6px 11px;
+    border-radius: 6px;
+    background: #1c2d46;
+    color: #c6dcff;
+    font-size: 13px;
 }
 
-.project-grid { grid-template-columns: repeat(2, 1fr); }
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
 
 .project-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 235px;
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
 }
 
-.project-card p { flex: 1; }
+.project-card p {
+    flex: 1;
+    margin-bottom: 20px;
+}
 
 .project-type {
-  color: var(--cyan);
-  font-size: 12px;
-  margin-bottom: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+    color: var(--cyan);
+    font-size: 12px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-.award-list { display: grid; gap: 14px; }
+/* AWARDS */
+
+.award-list {
+    display: grid;
+    gap: 22px;
+}
 
 .award {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
 }
 
-.award-icon { font-size: 25px; }
+.award:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
 
-.award p { color: var(--muted); }
+.award-icon {
+    font-size: 26px;
+}
+
+.award p {
+    color: var(--muted);
+}
+
+/* CONTACT */
 
 .contact-box {
-  text-align: center;
-  background: linear-gradient(130deg, #132e50, #102638);
-  border: 1px solid var(--border);
-  padding: 45px 25px;
-  border-radius: 15px;
+    text-align: center;
+    background: linear-gradient(130deg, #132e50, #102638);
+    border: 1px solid var(--border);
+    padding: 50px 25px;
+    border-radius: 15px;
 }
+
+.contact-box .section-subtitle {
+    margin: 0 auto 25px;
+}
+
+/* FOOTER */
 
 footer {
-  text-align: center;
-  padding: 28px;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
-  font-size: 13px;
+    text-align: center;
+    padding: 28px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    font-size: 13px;
 }
 
-@media(max-width: 750px) {
-  .nav-inner { flex-direction: column; padding: 14px 0; gap: 12px; }
-  .nav-links { flex-wrap: wrap; justify-content: center; gap: 13px; }
-  .hero { padding: 75px 0; }
-  .about-grid, .project-grid, .skill-grid { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr; }
-  .section-title { font-size: 27px; }
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .nav-inner {
+        flex-direction: column;
+        padding: 14px 0;
+        gap: 12px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .about-grid,
+    .project-grid,
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+}
+
+@media(max-width: 480px) {
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .nav-links {
+        font-size: 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .experience-header h3 {
+        font-size: 20px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
-  <div class="container nav-inner">
-    <a class="logo" href="#home">Sachin Dhiman.</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#awards">Awards</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
+    <div class="container nav-inner">
+
+        <a class="logo" href="#home">
+            Sachin Dhiman.
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#awards">Awards</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </div>
 </nav>
 
+<!-- HERO -->
+
 <header class="hero" id="home">
-  <div class="container">
-    <span class="tag">13+ Years of Software Engineering Experience</span>
-    <h1>
-      Building Enterprise Solutions with
-      <span class="gradient">.NET, Azure & AI</span>
-    </h1>
-    <p>
-      Hi, I'm Sachin Dhiman — a Technical Lead specializing in
-      .NET application development, enterprise solutions,
-      cloud technologies and AI-powered applications.
-      I enjoy turning complex business problems into
-      scalable and practical software solutions.
-    </p>
-    <div class="buttons">
-      <a href="#projects" class="btn">Explore My Projects</a>
-      <a href="https://www.linkedin.com/in/sachin-dhiman-02b21234/"
-         target="_blank" rel="noopener" class="btn secondary">
-        Connect on LinkedIn
-      </a>
+
+    <div class="container">
+
+        <span class="tag">
+            13+ Years of Software Engineering Experience
+        </span>
+
+        <h1>
+            Building Enterprise Solutions with
+            <span class="gradient">.NET, Azure & AI</span>
+        </h1>
+
+        <p>
+            Hi, I'm Sachin Dhiman — a Technical Lead specializing
+            in .NET application development, enterprise solutions,
+            cloud technologies and AI-powered applications.
+
+            I enjoy turning complex business problems into
+            scalable and practical software solutions.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#projects" class="btn">
+                Explore My Projects
+            </a>
+
+            <a href="https://www.linkedin.com/in/sachin-dhiman-02b21234/"
+               target="_blank"
+               rel="noopener"
+               class="btn secondary">
+                Connect on LinkedIn
+            </a>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <strong>13+</strong>
+                Years Experience
+            </div>
+
+            <div class="stat">
+                <strong>.NET</strong>
+                Core Expertise
+            </div>
+
+            <div class="stat">
+                <strong>AI</strong>
+                Application Development
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="stats">
-      <div class="stat">
-        <strong>13+</strong>
-        Years Experience
-      </div>
-      <div class="stat">
-        <strong>.NET</strong>
-        Core Expertise
-      </div>
-      <div class="stat">
-        <strong>AI</strong>
-        Application Development
-      </div>
-    </div>
-  </div>
 </header>
 
 <main>
 
+<!-- ABOUT -->
+
 <section id="about">
-  <div class="container">
-    <h2 class="section-title">About Me</h2>
-    <p class="section-subtitle">
-      Engineering experience combined with technical leadership.
-    </p>
 
-    <div class="about-grid">
-      <div class="card">
-        <h3>Professional Background</h3>
-        <p>
-          I have 13+ years of experience in software development,
-          primarily working with Microsoft technologies.
-          Currently, I work as a Technical Lead, guiding
-          development teams and delivering enterprise applications.
-        </p>
-      </div>
+    <div class="container">
 
-      <div class="card">
-        <h3>Technical Interests</h3>
-        <p>
-          My current learning and development focus includes
-          Azure cloud infrastructure, enterprise architecture,
-          generative AI, AI agents, Retrieval-Augmented Generation
-          (RAG), and scalable application design.
+        <h2 class="section-title">
+            About Me
+        </h2>
+
+        <p class="section-subtitle">
+            Engineering experience combined with technical leadership.
         </p>
-      </div>
+
+        <div class="about-grid">
+
+            <div class="card">
+
+                <h3>Professional Background</h3>
+
+                <p>
+                    I have 13+ years of experience in software
+                    development, primarily working with Microsoft
+                    technologies.
+
+                    Currently, I work as a Technical Lead,
+                    guiding development teams and contributing
+                    to enterprise application delivery.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Technical Interests</h3>
+
+                <p>
+                    My current learning and development focus
+                    includes Azure cloud infrastructure,
+                    enterprise architecture, generative AI,
+                    AI agents, Retrieval-Augmented Generation
+                    (RAG), and scalable application design.
+                </p>
+
+            </div>
+
+        </div>
+
     </div>
-  </div>
+
 </section>
+
+<!-- PROFESSIONAL EXPERIENCE -->
+
+<section id="experience">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Professional Experience
+        </h2>
+
+        <p class="section-subtitle">
+            13+ years of building enterprise applications,
+            leading engineering teams and delivering software solutions.
+        </p>
+
+        <div class="card experience-card">
+
+            <div class="experience-header">
+
+                <div>
+
+                    <span class="project-type">
+                        Current Position
+                    </span>
+
+                    <h3>Technical Lead</h3>
+
+                    <p class="company-name">
+                        BelWo Services
+                    </p>
+
+                </div>
+
+                <span class="skill">
+                    Technical Leadership & Engineering
+                </span>
+
+            </div>
+
+            <p class="experience-description">
+                Leading .NET application development and engineering
+                initiatives, contributing to technical design,
+                implementation, team coordination and delivery
+                of enterprise software solutions.
+            </p>
+
+            <h4>Key Responsibilities & Contributions</h4>
+
+            <ul>
+
+                <li>
+                    Leading and mentoring .NET development teams,
+                    coordinating development activities and
+                    supporting successful project delivery.
+                </li>
+
+                <li>
+                    Designing and developing enterprise applications
+                    using C#, ASP.NET Core, Web APIs and modern
+                    Microsoft technologies.
+                </li>
+
+                <li>
+                    Contributing to application architecture,
+                    technical design decisions, database design
+                    and integration strategies.
+                </li>
+
+                <li>
+                    Working with SQL Server, MySQL, PostgreSQL
+                    and cloud-based data storage solutions.
+                </li>
+
+                <li>
+                    Implementing integrations involving REST APIs,
+                    Okta authentication, payment services and
+                    third-party platforms.
+                </li>
+
+                <li>
+                    Working with AWS services including S3,
+                    application hosting and cloud integrations.
+                </li>
+
+                <li>
+                    Exploring and implementing AI-powered application
+                    capabilities using OpenAI, AI agents,
+                    semantic search and RAG.
+                </li>
+
+                <li>
+                    Driving code quality, technical reviews,
+                    troubleshooting and continuous improvement
+                    across development activities.
+                </li>
+
+            </ul>
+
+            <h4>Technology Stack</h4>
+
+            <div class="skills">
+
+                <span class="skill">C#</span>
+                <span class="skill">ASP.NET Core</span>
+                <span class="skill">.NET 9</span>
+                <span class="skill">Web API</span>
+                <span class="skill">Entity Framework</span>
+                <span class="skill">SQL Server</span>
+                <span class="skill">MySQL</span>
+                <span class="skill">PostgreSQL</span>
+                <span class="skill">AWS</span>
+                <span class="skill">Azure</span>
+                <span class="skill">Docker</span>
+                <span class="skill">OpenAI</span>
+                <span class="skill">AI Agents</span>
+                <span class="skill">RAG</span>
+                <span class="skill">GitHub</span>
+                <span class="skill">CI/CD</span>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Career Highlights</h3>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <strong>13+</strong>
+                    Years of Experience
+                </div>
+
+                <div class="stat">
+                    <strong>Team</strong>
+                    Technical Leadership
+                </div>
+
+                <div class="stat">
+                    <strong>Enterprise</strong>
+                    Application Delivery
+                </div>
+
+            </div>
+
+            <p style="margin-top:20px;">
+                Focused on combining strong software engineering
+                fundamentals with modern cloud architecture,
+                AI engineering and scalable enterprise solutions.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TECHNICAL SKILLS -->
 
 <section id="skills">
-  <div class="container">
-    <h2 class="section-title">Technical Skills</h2>
-    <p class="section-subtitle">
-      Technologies and platforms I work with.
-    </p>
 
-    <div class="skill-grid">
-      <div class="card">
-        <h3>Backend Development</h3>
-        <div class="skills">
-          <span class="skill">C#</span>
-          <span class="skill">ASP.NET Core</span>
-          <span class="skill">.NET MVC</span>
-          <span class="skill">Web API</span>
-          <span class="skill">Entity Framework</span>
-          <span class="skill">REST APIs</span>
-        </div>
-      </div>
+    <div class="container">
 
-      <div class="card">
-        <h3>Databases & Cloud</h3>
-        <div class="skills">
-          <span class="skill">SQL Server</span>
-          <span class="skill">MySQL</span>
-          <span class="skill">PostgreSQL</span>
-          <span class="skill">Microsoft Azure</span>
-          <span class="skill">AWS</span>
-          <span class="skill">Amazon S3</span>
-        </div>
-      </div>
+        <h2 class="section-title">
+            Technical Skills
+        </h2>
 
-      <div class="card">
-        <h3>AI & Modern Development</h3>
-        <div class="skills">
-          <span class="skill">OpenAI</span>
-          <span class="skill">AI Agents</span>
-          <span class="skill">Generative AI</span>
-          <span class="skill">RAG</span>
-          <span class="skill">React</span>
-          <span class="skill">JavaScript</span>
-          <span class="skill">Docker</span>
-          <span class="skill">CI/CD</span>
-          <span class="skill">GitHub</span>
+        <p class="section-subtitle">
+            Technologies and platforms I work with.
+        </p>
+
+        <div class="skill-grid">
+
+            <div class="card">
+
+                <h3>Backend Development</h3>
+
+                <div class="skills">
+
+                    <span class="skill">C#</span>
+                    <span class="skill">ASP.NET Core</span>
+                    <span class="skill">.NET MVC</span>
+                    <span class="skill">Web API</span>
+                    <span class="skill">Entity Framework</span>
+                    <span class="skill">REST APIs</span>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Databases & Cloud</h3>
+
+                <div class="skills">
+
+                    <span class="skill">SQL Server</span>
+                    <span class="skill">MySQL</span>
+                    <span class="skill">PostgreSQL</span>
+                    <span class="skill">Microsoft Azure</span>
+                    <span class="skill">AWS</span>
+                    <span class="skill">Amazon S3</span>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>AI & Modern Development</h3>
+
+                <div class="skills">
+
+                    <span class="skill">OpenAI</span>
+                    <span class="skill">AI Agents</span>
+                    <span class="skill">Generative AI</span>
+                    <span class="skill">RAG</span>
+                    <span class="skill">React</span>
+                    <span class="skill">JavaScript</span>
+                    <span class="skill">Docker</span>
+                    <span class="skill">CI/CD</span>
+                    <span class="skill">GitHub</span>
+
+                </div>
+
+            </div>
+
         </div>
-      </div>
+
     </div>
-  </div>
+
 </section>
+
+<!-- PROJECTS -->
 
 <section id="projects">
-  <div class="container">
-    <h2 class="section-title">Featured Projects</h2>
-    <p class="section-subtitle">
-      Selected application development and AI initiatives.
-    </p>
 
-    <div class="project-grid">
+    <div class="container">
 
-      <div class="card project-card">
-        <span class="project-type">AI Engineering</span>
-        <h3>AI Operations Decision Agent</h3>
-        <p>
-          An AI-powered operations investigation assistant
-          designed to analyze shipment exceptions, apply
-          business rules, investigate issues and support
-          operational decision-making.
+        <h2 class="section-title">
+            Featured Projects
+        </h2>
+
+        <p class="section-subtitle">
+            Selected application development and AI initiatives.
         </p>
-        <div class="skills">
-          <span class="skill">.NET</span>
-          <span class="skill">C#</span>
-          <span class="skill">OpenAI</span>
-          <span class="skill">AI Agents</span>
-        </div>
-      </div>
 
-      <div class="card project-card">
-        <span class="project-type">Enterprise Application</span>
-        <h3>WaterVerify / SampleSync</h3>
-        <p>
-          Institutional and consumer water-testing platform
-          involving order management, QR code workflows,
-          dashboards, integrations, reporting and cloud storage.
-        </p>
-        <div class="skills">
-          <span class="skill">ASP.NET Core</span>
-          <span class="skill">MySQL</span>
-          <span class="skill">AWS</span>
-          <span class="skill">Stripe</span>
-        </div>
-      </div>
+        <div class="project-grid">
 
-      <div class="card project-card">
-        <span class="project-type">AI & Search</span>
-        <h3>RAG & Semantic Search</h3>
-        <p>
-          A practical implementation exploring document
-          embeddings, semantic retrieval, context-aware
-          responses and evaluation of AI-powered search.
-        </p>
-        <div class="skills">
-          <span class="skill">RAG</span>
-          <span class="skill">Embeddings</span>
-          <span class="skill">OpenAI</span>
-          <span class="skill">.NET</span>
-        </div>
-      </div>
+            <div class="card project-card">
 
-      <div class="card project-card">
-        <span class="project-type">Cloud Architecture Learning</span>
-        <h3>Azure Production Architecture</h3>
-        <p>
-          A hands-on learning initiative focused on designing,
-          provisioning, securing, deploying, monitoring and
-          scaling cloud-based .NET and AI applications on Azure.
-        </p>
-        <div class="skills">
-          <span class="skill">Azure</span>
-          <span class="skill">Cloud Infrastructure</span>
-          <span class="skill">.NET</span>
-          <span class="skill">AI Search</span>
+                <span class="project-type">
+                    AI Engineering
+                </span>
+
+                <h3>AI Operations Decision Agent</h3>
+
+                <p>
+                    An AI-powered operations investigation assistant
+                    designed to analyze shipment exceptions, apply
+                    business rules, investigate issues and support
+                    operational decision-making.
+                </p>
+
+                <div class="skills">
+                    <span class="skill">.NET</span>
+                    <span class="skill">C#</span>
+                    <span class="skill">OpenAI</span>
+                    <span class="skill">AI Agents</span>
+                </div>
+
+            </div>
+
+            <div class="card project-card">
+
+                <span class="project-type">
+                    Enterprise Application
+                </span>
+
+                <h3>WaterVerify / SampleSync</h3>
+
+                <p>
+                    Institutional and consumer water-testing platform
+                    involving order management, QR code workflows,
+                    dashboards, integrations, reporting and cloud storage.
+                </p>
+
+                <div class="skills">
+                    <span class="skill">ASP.NET Core</span>
+                    <span class="skill">MySQL</span>
+                    <span class="skill">AWS</span>
+                    <span class="skill">Stripe</span>
+                </div>
+
+            </div>
+
+            <div class="card project-card">
+
+                <span class="project-type">
+                    AI & Search
+                </span>
+
+                <h3>RAG & Semantic Search</h3>
+
+                <p>
+                    A practical implementation exploring document
+                    embeddings, semantic retrieval, context-aware
+                    responses and evaluation of AI-powered search.
+                </p>
+
+                <div class="skills">
+                    <span class="skill">RAG</span>
+                    <span class="skill">Embeddings</span>
+                    <span class="skill">OpenAI</span>
+                    <span class="skill">.NET</span>
+                </div>
+
+            </div>
+
+            <div class="card project-card">
+
+                <span class="project-type">
+                    Cloud Architecture Learning
+                </span>
+
+                <h3>Azure Production Architecture</h3>
+
+                <p>
+                    A hands-on learning initiative focused on designing,
+                    provisioning, securing, deploying, monitoring and
+                    scaling cloud-based .NET and AI applications on Azure.
+                </p>
+
+                <div class="skills">
+                    <span class="skill">Azure</span>
+                    <span class="skill">Cloud Infrastructure</span>
+                    <span class="skill">.NET</span>
+                    <span class="skill">AI Search</span>
+                </div>
+
+            </div>
+
         </div>
-      </div>
 
     </div>
-  </div>
+
 </section>
+
+<!-- AWARDS -->
 
 <section id="awards">
-  <div class="container">
-    <h2 class="section-title">Awards & Recognition</h2>
-    <p class="section-subtitle">
-      Recognition for delivery, ownership and contributions.
-    </p>
 
-    <div class="card award-list">
-      <div class="award">
-        <span class="award-icon">🏆</span>
-        <div>
-          <h3>Delivery Excellence Award – 2026</h3>
-          <p>Recognized for dedication, ownership and consistently delivering meaningful results.</p>
-        </div>
-      </div>
+    <div class="container">
 
-      <div class="award">
-        <span class="award-icon">🥇</span>
-        <div>
-          <h3>Front Runner Award – 2023</h3>
-          <p>Recognition for professional contribution and performance.</p>
-        </div>
-      </div>
+        <h2 class="section-title">
+            Awards & Recognition
+        </h2>
 
-      <div class="award">
-        <span class="award-icon">🥇</span>
-        <div>
-          <h3>Front Runner Award – 2022</h3>
-          <p>Recognition for professional contribution and performance.</p>
+        <p class="section-subtitle">
+            Recognition for delivery, ownership and contributions.
+        </p>
+
+        <div class="card award-list">
+
+            <div class="award">
+
+                <span class="award-icon">🏆</span>
+
+                <div>
+
+                    <h3>Delivery Excellence Award – 2026</h3>
+
+                    <p>
+                        Recognized for dedication, ownership and
+                        consistently delivering meaningful results.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="award">
+
+                <span class="award-icon">🥇</span>
+
+                <div>
+
+                    <h3>Front Runner Award – 2023</h3>
+
+                    <p>
+                        Recognition for professional contribution
+                        and performance.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="award">
+
+                <span class="award-icon">🥇</span>
+
+                <div>
+
+                    <h3>Front Runner Award – 2022</h3>
+
+                    <p>
+                        Recognition for professional contribution
+                        and performance.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
         </div>
-      </div>
+
     </div>
-  </div>
+
 </section>
 
+<!-- CONTACT -->
+
 <section id="contact">
-  <div class="container">
-    <div class="contact-box">
-      <h2 class="section-title">Let's Connect</h2>
-      <p class="section-subtitle">
-        Interested in enterprise architecture, .NET,
-        Azure Cloud or AI engineering? Let's connect.
-      </p>
-      <div class="buttons" style="justify-content:center">
-        <a class="btn"
-           href="https://www.linkedin.com/in/sachin-dhiman-02b21234/"
-           target="_blank" rel="noopener">
-          LinkedIn Profile
-        </a>
-        <a class="btn secondary"
-           href="https://github.com/dhimansachin2008">
-          GitHub Profile
-        </a>
-      </div>
+
+    <div class="container">
+
+        <div class="contact-box">
+
+            <h2 class="section-title">
+                Let's Connect
+            </h2>
+
+            <p class="section-subtitle">
+                Interested in enterprise architecture, .NET,
+                Azure Cloud or AI engineering? Let's connect.
+            </p>
+
+            <div class="buttons" style="justify-content:center">
+
+                <a class="btn"
+                   href="https://www.linkedin.com/in/sachin-dhiman-02b21234/"
+                   target="_blank"
+                   rel="noopener">
+                    LinkedIn Profile
+                </a>
+
+                <a class="btn secondary"
+                   href="https://github.com/dhimansachin2008">
+                    GitHub Profile
+                </a>
+
+            </div>
+
+        </div>
+
     </div>
-  </div>
+
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  © <span id="year"></span> Sachin Dhiman. All rights reserved.
-  <br>Built with HTML, CSS and JavaScript | Hosted on GitHub Pages
+
+    © <span id="year"></span> Sachin Dhiman.
+    All rights reserved.
+
+    <br>
+
+    Built with HTML, CSS and JavaScript |
+    Hosted on GitHub Pages
+
 </footer>
 
 <script>
 document.getElementById("year").textContent =
-  new Date().getFullYear();
+    new Date().getFullYear();
 </script>
 
 </body>
