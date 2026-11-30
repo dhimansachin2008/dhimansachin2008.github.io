@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Azure Cloud and AI Production Architecture - a hands-on .NET and Azure architecture initiative covering AI, security, deployment, monitoring and scalability.">
+
+    <title>Azure Cloud & AI Production Architecture | Case Study</title>
+
+    <style>
+        :root {
+            --bg: #0b1120;
+            --surface: #111c31;
+            --surface-light: #1b2b45;
+            --text: #e5edf8;
+            --muted: #a5b4ca;
+            --accent: #38bdf8;
+            --border: #2b405d;
+            --green: #34d399;
+            --orange: #fbbf24;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        header {
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .back-link {
+            font-size: 14px;
+        }
+
+        .hero {
+            padding: 75px 0 55px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(34px, 5vw, 50px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            max-width: 900px;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 850px;
+            margin-bottom: 28px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 7px 13px;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        section {
+            padding: 38px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        ul {
+            color: var(--muted);
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 9px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 23px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .architecture {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 22px;
+        }
+
+        .flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .flow-box {
+            width: min(100%, 720px);
+            padding: 16px;
+            text-align: center;
+            background: var(--surface-light);
+            border: 1px solid #36516f;
+            border-radius: 9px;
+        }
+
+        .flow-box strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .flow-box span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .arrow {
+            color: var(--accent);
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            width: min(100%, 720px);
+        }
+
+        .triple {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            width: min(100%, 720px);
+        }
+
+        .highlight {
+            background: var(--surface);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            padding: 17px 20px;
+            margin-top: 20px;
+        }
+
+        .highlight p {
+            margin: 0;
+        }
+
+        .status {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 4px 9px;
+            border-radius: 5px;
+            margin-bottom: 12px;
+        }
+
+        .planned {
+            color: var(--orange);
+            background: #493b1d;
+        }
+
+        .learning {
+            color: var(--accent);
+            background: #12374b;
+        }
+
+        .completed {
+            color: var(--green);
+            background: #123d32;
+        }
+
+        .phase {
+            border-left: 2px solid var(--border);
+            padding: 0 0 22px 22px;
+            margin-left: 8px;
+            position: relative;
+        }
+
+        .phase::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .phase:last-child {
+            border-left-color: transparent;
+        }
+
+        .disclaimer {
+            font-size: 13px;
+            color: #8495ad;
+            margin-top: 16px;
+        }
+
+        .cta {
+            text-align: center;
+            padding: 42px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin: 35px 0 55px;
+        }
+
+        .button {
+            display: inline-flex;
+            margin-top: 15px;
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            color: #8495ad;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .grid,
+            .split,
+            .triple {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 50px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <a class="back-link" href="../index.html#projects">
+            ← Back to Portfolio
+        </a>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+
+        <!-- HERO -->
+        <div class="hero">
+
+            <div class="eyebrow">
+                Cloud Architecture · AI Engineering · Microsoft Azure
+            </div>
+
+            <h1>
+                Azure Cloud & AI Production Architecture
+            </h1>
+
+            <p class="hero-description">
+                Designing a production-oriented cloud architecture for
+                an AI-powered operational investigation application
+                using ASP.NET Core, Azure OpenAI, Azure AI Search,
+                secure cloud services, CI/CD and application monitoring.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Microsoft Azure</span>
+                <span class="tag">ASP.NET Core 9</span>
+                <span class="tag">Azure App Service</span>
+                <span class="tag">Azure OpenAI</span>
+                <span class="tag">Azure AI Search</span>
+                <span class="tag">Azure SQL</span>
+                <span class="tag">Azure Key Vault</span>
+                <span class="tag">GitHub Actions</span>
+            </div>
+
+        </div>
+
+        <!-- PROJECT OVERVIEW -->
+        <section>
+            <h2>Project Overview</h2>
+
+            <p>
+                This initiative focuses on designing and implementing
+                a production-oriented Azure cloud architecture for
+                AIOperationsDecisionAgent, an AI-powered operational
+                investigation application.
+            </p>
+
+            <p>
+                The objective is to go beyond a basic AI or RAG
+                demonstration and understand the complete lifecycle
+                of building and operating a cloud-hosted .NET
+                application.
+            </p>
+
+            <p>
+                The architecture explores application hosting,
+                AI integration, data storage, document retrieval,
+                identity, secrets management, networking,
+                deployment automation, monitoring and scalability.
+            </p>
+
+            <div class="highlight">
+                <p>
+                    <strong>Architecture objective:</strong>
+                    Design a secure, maintainable, observable and
+                    scalable Azure environment for an enterprise
+                    .NET and AI application.
+                </p>
+            </div>
+        </section>
+
+        <!-- OBJECTIVES -->
+        <section>
+            <h2>Architecture Objectives</h2>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Cloud Infrastructure</h3>
+                    <p>
+                        Understand Azure resource organization,
+                        provisioning, environments, configuration
+                        and infrastructure management.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>AI Integration</h3>
+                    <p>
+                        Integrate Azure OpenAI and Azure AI Search
+                        into a .NET application to support
+                        AI-assisted investigation and document retrieval.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Security</h3>
+                    <p>
+                        Apply managed identities, secure configuration,
+                        secret management and appropriate access controls.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>DevOps & Deployment</h3>
+                    <p>
+                        Establish an automated deployment workflow
+                        using GitHub Actions and environment-specific
+                        configuration.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Monitoring & Reliability</h3>
+                    <p>
+                        Explore application monitoring, diagnostics,
+                        availability, failure handling and operational
+                        visibility.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Scalability & Cost</h3>
+                    <p>
+                        Evaluate scaling options, service limits,
+                        resource sizing and cost optimization.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section>
+            <h2>Proposed Azure Architecture</h2>
+
+            <p>
+                The following diagram represents the target architecture
+                being explored for the application. Individual services
+                will be provisioned and validated as the implementation
+                progresses.
+            </p>
+
+            <div class="architecture">
+
+                <div class="flow">
+
+                    <div class="flow-box">
+                        <strong>Users / Web Client</strong>
+                        <span>Secure access to the AI operations application</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>Azure App Service</strong>
+                        <span>ASP.NET Core 9 Web API and application services</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>Application & AI Orchestration Layer</strong>
+                        <span>Investigation service, agent orchestration and business rules</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="triple">
+
+                        <div class="flow-box">
+                            <strong>Azure OpenAI</strong>
+                            <span>LLM inference and AI-assisted reasoning</span>
+                        </div>
+
+                        <div class="flow-box">
+                            <strong>Azure AI Search</strong>
+                            <span>Semantic and vector-based document retrieval</span>
+                        </div>
+
+                        <div class="flow-box">
+                            <strong>Application Services</strong>
+                            <span>Validation and business logic</span>
+                        </div>
+
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="split">
+
+                        <div class="flow-box">
+                            <strong>Azure SQL Database</strong>
+                            <span>Structured application and operational data</span>
+                        </div>
+
+                        <div class="flow-box">
+                            <strong>Azure Blob Storage</strong>
+                            <span>Documents and source files</span>
+                        </div>
+
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>Azure Monitor & Application Insights</strong>
+                        <span>Logs, metrics, traces and application diagnostics</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="disclaimer">
+                This is a logical architecture diagram, not a final
+                network topology. Security, identity and operational
+                services such as Key Vault and Microsoft Entra ID
+                apply across the architecture.
+            </p>
+        </section>
+
+        <!-- APPLICATION HOSTING -->
+        <section>
+            <h2>1. Application Hosting & Infrastructure</h2>
+
+            <span class="status learning">Architecture implementation focus</span>
+
+            <p>
+                The application is designed around ASP.NET Core 9
+                hosted on Azure App Service.
+            </p>
+
+            <ul>
+                <li>Host the ASP.NET Core application using Azure App Service.</li>
+                <li>Configure development and production environments.</li>
+                <li>Manage application settings and environment variables.</li>
+                <li>Understand deployment slots and release strategies.</li>
+                <li>Configure health checks and application startup behavior.</li>
+                <li>Evaluate scaling and availability requirements.</li>
+            </ul>
+        </section>
+
+        <!-- AI SERVICES -->
+        <section>
+            <h2>2. Azure AI Services</h2>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Azure OpenAI</h3>
+                    <p>
+                        Provides managed model access for AI-assisted
+                        investigation, natural-language analysis and
+                        response generation.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Azure AI Search</h3>
+                    <p>
+                        Provides indexing, semantic retrieval and
+                        vector search capabilities to retrieve relevant
+                        operational documentation.
+                    </p>
+                </div>
+
+            </div>
+
+            <h3 style="margin-top:25px;">RAG Integration</h3>
+
+            <p>
+                The architecture explores a Retrieval-Augmented
+                Generation workflow in which relevant source documents
+                are retrieved before their context is supplied to
+                the language model.
+            </p>
+
+            <ul>
+                <li>Upload source documents to Blob Storage.</li>
+                <li>Extract and prepare document content.</li>
+                <li>Generate embeddings for searchable content.</li>
+                <li>Index content in Azure AI Search.</li>
+                <li>Retrieve relevant context for an investigation.</li>
+                <li>Use Azure OpenAI to generate a context-aware response.</li>
+            </ul>
+        </section>
+
+        <!-- DATA -->
+        <section>
+            <h2>3. Data & Storage Architecture</h2>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Azure SQL Database</h3>
+                    <p>
+                        Designed for structured application data,
+                        investigation records, workflow information
+                        and operational metadata.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Azure Blob Storage</h3>
+                    <p>
+                        Designed for storing source documents,
+                        uploaded files and other unstructured
+                        application content.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Azure AI Search Index</h3>
+                    <p>
+                        Stores searchable document representations,
+                        including vector data and metadata used
+                        during retrieval.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Data Management</h3>
+                    <p>
+                        Consider backup, retention, access control,
+                        indexing, data lifecycle and recovery
+                        requirements.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECURITY -->
+        <section>
+            <h2>4. Security & Identity Architecture</h2>
+
+            <p>
+                Security is considered across the application,
+                cloud resources, service-to-service communication
+                and deployment process.
+            </p>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Microsoft Entra ID</h3>
+                    <p>
+                        Identity platform for user authentication
+                        and access management.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Managed Identity</h3>
+                    <p>
+                        Allows supported Azure resources to
+                        authenticate to other Azure services
+                        without storing application credentials.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Azure Key Vault</h3>
+                    <p>
+                        Centralized management of secrets,
+                        certificates and cryptographic keys.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Network Security</h3>
+                    <p>
+                        Evaluate private endpoints, network
+                        restrictions, service access policies
+                        and secure communication.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="highlight">
+                <p>
+                    <strong>Security principle:</strong>
+                    Prefer identity-based access and least-privilege
+                    permissions over embedding credentials or
+                    connection secrets in application code.
+                </p>
+            </div>
+        </section>
+
+        <!-- DEVOPS -->
+        <section>
+            <h2>5. CI/CD & Deployment Architecture</h2>
+
+            <p>
+                GitHub Actions is considered for automating
+                the build, validation and deployment workflow.
+            </p>
+
+            <div class="architecture">
+                <div class="flow">
+
+                    <div class="flow-box">
+                        <strong>GitHub Repository</strong>
+                        <span>Application source code and configuration</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>GitHub Actions</strong>
+                        <span>Automated CI/CD workflow</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="split">
+
+                        <div class="flow-box">
+                            <strong>Build & Test</strong>
+                            <span>Compile, validate and execute automated tests</span>
+                        </div>
+
+                        <div class="flow-box">
+                            <strong>Security Checks</strong>
+                            <span>Dependency and code quality checks</span>
+                        </div>
+
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>Deployment</strong>
+                        <span>Deploy the application to Azure App Service</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>Post-deployment Validation</strong>
+                        <span>Health checks and application verification</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- MONITORING -->
+        <section>
+            <h2>6. Monitoring & Observability</h2>
+
+            <p>
+                The architecture includes operational monitoring
+                to understand application behavior and diagnose
+                issues after deployment.
+            </p>
+
+            <ul>
+                <li>Application Insights for application telemetry.</li>
+                <li>Azure Monitor for resource-level monitoring.</li>
+                <li>Centralized logging and exception tracking.</li>
+                <li>Request tracing and dependency monitoring.</li>
+                <li>AI service usage, latency and failure monitoring.</li>
+                <li>Alerts for relevant availability and performance conditions.</li>
+            </ul>
+        </section>
+
+        <!-- SCALABILITY -->
+        <section>
+            <h2>7. Scalability, Reliability & Cost Management</h2>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Application Scaling</h3>
+                    <p>
+                        Evaluate App Service scaling options based
+                        on application traffic, CPU, memory and
+                        response-time requirements.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Resilience</h3>
+                    <p>
+                        Consider retry policies, timeout handling,
+                        fault isolation and graceful failure for
+                        dependent services.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>AI Cost Optimization</h3>
+                    <p>
+                        Monitor token consumption, model usage,
+                        retrieval efficiency and unnecessary
+                        AI requests.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Cloud Cost Management</h3>
+                    <p>
+                        Apply budgets, cost alerts, resource sizing,
+                        environment cleanup and usage reviews.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- IMPLEMENTATION ROADMAP -->
+        <section>
+            <h2>Implementation Roadmap</h2>
+
+            <p>
+                The architecture is being developed incrementally
+                to gain practical experience across the Azure
+                application lifecycle.
+            </p>
+
+            <div style="margin-top:25px;">
+
+                <div class="phase">
+                    <span class="status completed">Foundation</span>
+                    <h3>.NET Application & Azure Fundamentals</h3>
+                    <p>
+                        ASP.NET Core application development,
+                        App Service concepts, deployment fundamentals
+                        and Azure service exploration.
+                    </p>
+                </div>
+
+                <div class="phase">
+                    <span class="status learning">In Progress</span>
+                    <h3>Azure AI & Search Integration</h3>
+                    <p>
+                        Explore Azure OpenAI, Azure AI Search,
+                        embeddings, document indexing and
+                        RAG integration.
+                    </p>
+                </div>
+
+                <div class="phase">
+                    <span class="status planned">Planned</span>
+                    <h3>Data & Security Implementation</h3>
+                    <p>
+                        Provision Azure SQL, Blob Storage,
+                        Key Vault, Managed Identity and
+                        appropriate access controls.
+                    </p>
+                </div>
+
+                <div class="phase">
+                    <span class="status planned">Planned</span>
+                    <h3>CI/CD & Production Deployment</h3>
+                    <p>
+                        Implement automated deployment,
+                        environment configuration,
+                        deployment validation and release controls.
+                    </p>
+                </div>
+
+                <div class="phase">
+                    <span class="status planned">Planned</span>
+                    <h3>Monitoring, Scaling & Operations</h3>
+                    <p>
+                        Implement monitoring, alerts,
+                        resilience strategies, performance
+                        evaluation and cost management.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE LEARNINGS -->
+        <section>
+            <h2>Architecture Skills Being Developed</h2>
+
+            <div class="tags">
+                <span class="tag">Azure Resource Management</span>
+                <span class="tag">Cloud Infrastructure</span>
+                <span class="tag">Azure App Service</span>
+                <span class="tag">Azure OpenAI</span>
+                <span class="tag">Azure AI Search</span>
+                <span class="tag">RAG Architecture</span>
+                <span class="tag">Azure SQL</span>
+                <span class="tag">Blob Storage</span>
+                <span class="tag">Managed Identity</span>
+                <span class="tag">Key Vault</span>
+                <span class="tag">CI/CD</span>
+                <span class="tag">Application Insights</span>
+                <span class="tag">Cloud Security</span>
+                <span class="tag">Scalability</span>
+                <span class="tag">Cost Optimization</span>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <div class="cta">
+            <h2>Building the next generation of cloud applications</h2>
+
+            <p>
+                My focus is on combining enterprise .NET engineering,
+                Azure cloud architecture and practical AI integration
+                to build secure and scalable applications.
+            </p>
+
+            <a class="button" href="../index.html#contact">
+                Get in Touch
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    © 2026 Sachin Dhiman · Azure Cloud & AI Architecture Case Study
+</footer>
+
+</body>
+</html>
