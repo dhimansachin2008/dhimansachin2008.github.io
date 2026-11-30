@@ -1,0 +1,711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AIOperationsDecisionAgent - An AI-powered operational investigation and decision support application built with .NET and OpenAI.">
+    <title>AI Operations Decision Agent | Case Study</title>
+
+    <style>
+        :root {
+            --bg: #0b1120;
+            --surface: #111c31;
+            --surface-light: #17243b;
+            --text: #e5edf8;
+            --muted: #a5b4ca;
+            --accent: #38bdf8;
+            --accent2: #818cf8;
+            --border: #263750;
+            --green: #34d399;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        header {
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .back-link {
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        .hero {
+            padding: 75px 0 55px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(34px, 5vw, 52px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+            max-width: 850px;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 18px;
+            max-width: 850px;
+            margin-bottom: 28px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            padding: 7px 13px;
+            border-radius: 20px;
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        section {
+            padding: 38px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #f1f5f9;
+        }
+
+        p {
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        ul {
+            padding-left: 22px;
+            color: var(--muted);
+        }
+
+        li {
+            margin-bottom: 9px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 23px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .architecture {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 22px;
+        }
+
+        .flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .flow-box {
+            width: min(100%, 650px);
+            padding: 16px;
+            text-align: center;
+            background: var(--surface-light);
+            border: 1px solid #36516f;
+            border-radius: 9px;
+        }
+
+        .flow-box strong {
+            display: block;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .flow-box span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .arrow {
+            color: var(--accent);
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .flow-split {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            width: min(100%, 650px);
+        }
+
+        .highlight {
+            border-left: 3px solid var(--accent);
+            padding: 15px 18px;
+            background: var(--surface);
+            margin-top: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight p {
+            margin: 0;
+        }
+
+        .status {
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .disclaimer {
+            font-size: 13px;
+            color: #8495ad;
+            margin-top: 15px;
+        }
+
+        .cta {
+            text-align: center;
+            padding: 45px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin: 35px 0 55px;
+        }
+
+        .cta h2 {
+            margin-bottom: 10px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 20px;
+            background: #0284c7;
+            color: white;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #0369a1;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            color: #8495ad;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .grid,
+            .flow-split {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 50px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <a class="back-link" href="../index.html#projects">
+            ← Back to Portfolio
+        </a>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+
+        <!-- HERO -->
+        <div class="hero">
+            <div class="eyebrow">AI Engineering · Project Case Study</div>
+
+            <h1>AI Operations Decision Agent</h1>
+
+            <p class="hero-description">
+                An AI-powered operational investigation and decision support
+                application designed to help analyze shipment exceptions,
+                evaluate business rules, and generate structured investigation
+                insights using .NET and OpenAI.
+            </p>
+
+            <div class="tags">
+                <span class="tag">ASP.NET Core</span>
+                <span class="tag">C# / .NET</span>
+                <span class="tag">OpenAI</span>
+                <span class="tag">AI Agents</span>
+                <span class="tag">Agent Tools</span>
+                <span class="tag">Business Rules Engine</span>
+                <span class="tag">REST APIs</span>
+            </div>
+        </div>
+
+        <!-- OVERVIEW -->
+        <section>
+            <h2>Project Overview</h2>
+
+            <p>
+                AIOperationsDecisionAgent is a hands-on AI engineering project
+                focused on applying LLM-powered agent capabilities to
+                operational investigation workflows.
+            </p>
+
+            <p>
+                The project explores how an AI agent can work with application
+                services, structured business rules, and operational data to
+                support investigation and decision-making.
+            </p>
+
+            <p>
+                The initial implementation focuses on shipment exception
+                investigation. The goal is to move beyond a basic chatbot by
+                combining an AI agent with application-defined tools and
+                deterministic business logic.
+            </p>
+
+            <div class="highlight">
+                <p>
+                    <strong>Core idea:</strong> Combine the reasoning and
+                    natural-language capabilities of an LLM with controlled
+                    application services and business rules to produce more
+                    structured operational investigation results.
+                </p>
+            </div>
+        </section>
+
+        <!-- PROBLEM -->
+        <section>
+            <h2>Problem & Objective</h2>
+
+            <p>
+                Operational exception investigation can involve reviewing
+                different conditions, applying business policies, and
+                understanding possible causes before deciding on the next
+                action.
+            </p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Investigation Complexity</h3>
+                    <p>
+                        Multiple conditions and business rules may need to be
+                        considered when analyzing an operational exception.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Consistent Rule Evaluation</h3>
+                    <p>
+                        Business logic should be applied consistently rather
+                        than relying only on free-form AI-generated responses.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>AI-Assisted Analysis</h3>
+                    <p>
+                        Use an LLM-powered agent to interpret investigation
+                        context and coordinate supported application tools.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Structured Results</h3>
+                    <p>
+                        Present investigation findings in a format that helps
+                        users understand the exception and possible next steps.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section>
+            <h2>Solution Architecture</h2>
+
+            <p>
+                The application follows a layered approach in which the UI,
+                API, AI orchestration, application services, and business rule
+                evaluation have separate responsibilities.
+            </p>
+
+            <div class="architecture">
+                <div class="flow">
+
+                    <div class="flow-box">
+                        <strong>User Interface</strong>
+                        <span>Submit shipment exception investigation requests</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>ASP.NET Core API / Application Layer</strong>
+                        <span>Request handling, validation, and service coordination</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>AI Investigation Service</strong>
+                        <span>IAIInvestigationService and agent orchestration</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>Shipment Investigation Agent</strong>
+                        <span>ShipmentInvestigationAgent coordinates the investigation</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-split">
+                        <div class="flow-box">
+                            <strong>Agent Tools</strong>
+                            <span>Application-defined operations exposed to the agent</span>
+                        </div>
+
+                        <div class="flow-box">
+                            <strong>Business Rules Engine</strong>
+                            <span>Deterministic evaluation of operational conditions</span>
+                        </div>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>OpenAI Integration</strong>
+                        <span>LLM interaction through OpenAIService</span>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <strong>Investigation Response</strong>
+                        <span>Structured findings and AI-assisted decision support</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <p class="disclaimer">
+                Conceptual view of the main application responsibilities.
+                It is not intended to represent a verified production
+                deployment topology or exact runtime call sequence.
+            </p>
+        </section>
+
+        <!-- IMPLEMENTATION -->
+        <section>
+            <h2>Key Implementation Areas</h2>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>1. AI Service Integration</h3>
+                    <p>
+                        Implemented an OpenAI integration service to handle
+                        communication between the .NET application and the
+                        language model.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>2. Agent Orchestration</h3>
+                    <p>
+                        Developed a ShipmentInvestigationAgent to coordinate
+                        investigation activities and work with application
+                        tools.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>3. Agent Tools</h3>
+                    <p>
+                        Implemented application-defined tools to make
+                        supported operations available as part of the
+                        investigation workflow.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>4. Business Rules Engine</h3>
+                    <p>
+                        Developed a rule engine containing 27 rules to
+                        evaluate defined operational conditions using
+                        deterministic application logic.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>5. Application Services & APIs</h3>
+                    <p>
+                        Structured the application using models, services,
+                        controllers, and API endpoints to separate
+                        responsibilities.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>6. User Interface</h3>
+                    <p>
+                        Built a user interface to submit investigation
+                        requests and review the resulting analysis.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI DESIGN -->
+        <section>
+            <h2>AI Engineering Approach</h2>
+
+            <h3>LLM + Deterministic Business Logic</h3>
+            <p>
+                A key design consideration is separating language-model
+                reasoning from business rules that require predictable
+                evaluation.
+            </p>
+
+            <ul>
+                <li>
+                    Use the AI agent to interpret investigation context and
+                    coordinate supported tools.
+                </li>
+                <li>
+                    Keep defined business conditions in the application rule
+                    engine.
+                </li>
+                <li>
+                    Use application services to control which operations are
+                    available to the agent.
+                </li>
+                <li>
+                    Return investigation information in a structured,
+                    understandable format.
+                </li>
+            </ul>
+
+            <div class="highlight">
+                <p>
+                    <strong>Design principle:</strong> The LLM assists with
+                    investigation; deterministic application logic remains
+                    responsible for evaluating explicitly defined business
+                    rules.
+                </p>
+            </div>
+        </section>
+
+        <!-- ENGINEERING CHALLENGES -->
+        <section>
+            <h2>Engineering Considerations</h2>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Controlling AI Costs</h3>
+                    <p>
+                        Considerations include controlling unnecessary model
+                        calls, limiting the amount of context sent to the
+                        model, and monitoring token usage.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Reliable Business Logic</h3>
+                    <p>
+                        Keep rule evaluation within application code so that
+                        defined conditions can be tested and maintained
+                        independently of model responses.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Tool Boundaries</h3>
+                    <p>
+                        Agent tools should expose only the application
+                        operations required for the investigation workflow.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Maintainability</h3>
+                    <p>
+                        Separate AI integration, agent orchestration,
+                        business rules, and API responsibilities to support
+                        future enhancements.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MY ROLE -->
+        <section>
+            <h2>Engineering Contributions</h2>
+
+            <ul>
+                <li>
+                    Designed and implemented the .NET application structure
+                    for the AI investigation workflow.
+                </li>
+                <li>
+                    Developed models, services, controllers, and UI
+                    components.
+                </li>
+                <li>
+                    Implemented OpenAI integration through a dedicated
+                    service.
+                </li>
+                <li>
+                    Developed the shipment investigation agent and
+                    application-defined agent tools.
+                </li>
+                <li>
+                    Implemented a business rules engine with 27 rules.
+                </li>
+                <li>
+                    Tested the investigation workflow using a real OpenAI
+                    agent integration.
+                </li>
+                <li>
+                    Evaluated AI usage and cost-control considerations.
+                </li>
+            </ul>
+        </section>
+
+        <!-- LEARNINGS -->
+        <section>
+            <h2>Key Learnings & Future Enhancements</h2>
+
+            <p>
+                This project provided practical experience in integrating
+                LLM capabilities into a .NET application and designing
+                application-controlled agent workflows.
+            </p>
+
+            <h3>Areas for Further Development</h3>
+            <ul>
+                <li>Structured evaluation of AI-generated investigation results.</li>
+                <li>Improved observability, logging, and model usage tracking.</li>
+                <li>Authentication, authorization, and secure tool execution.</li>
+                <li>Retrieval-Augmented Generation (RAG) for relevant operational documentation.</li>
+                <li>Azure OpenAI and Azure AI Search integration.</li>
+                <li>Production deployment, monitoring, scaling, and cost management on Azure.</li>
+            </ul>
+
+            <p class="disclaimer">
+                These are potential or planned enhancements, not claims that
+                they are already implemented in this project.
+            </p>
+        </section>
+
+        <!-- TECHNOLOGIES -->
+        <section>
+            <h2>Technology Stack</h2>
+
+            <div class="tags">
+                <span class="tag">C#</span>
+                <span class="tag">ASP.NET Core</span>
+                <span class="tag">.NET</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">OpenAI API</span>
+                <span class="tag">LLM Integration</span>
+                <span class="tag">AI Agent Orchestration</span>
+                <span class="tag">Agent Tools</span>
+                <span class="tag">Business Rules Engine</span>
+                <span class="tag">Dependency Injection</span>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <div class="cta">
+            <h2>Interested in AI-powered .NET solutions?</h2>
+            <p>
+                I enjoy building practical enterprise applications that
+                combine software engineering, AI integration, and
+                maintainable architecture.
+            </p>
+
+            <a class="button" href="../index.html#contact">
+                Get in Touch
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 Sachin Dhiman · AI Operations Decision Agent Case Study
+    </div>
+</footer>
+
+</body>
+</html>
